@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>RASA — Contemporary Indian Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #f5f0e8;
+      --ivory-dark: #ece5d8;
+      --charcoal: #1a1a18;
+      --warm-black: #0f0f0e;
+      --accent: #b5813d;
+      --accent-light: #d4a55c;
+      --text: #2a2a28;
+      --text-muted: #7a7468;
+      --border: rgba(26,26,24,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 5%; height: 68px;
+      background: rgba(245, 240, 232, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--charcoal); letter-spacing: 6px;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      transition: color 0.2s; font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-contact {
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      padding: 8px 18px; border: 1px solid var(--border);
+      border-radius: 1px; transition: all 0.2s;
+    }
+    .nav-contact:hover { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 68px;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 5% 4% 5% 6%;
+    }
+
+    .hero-season {
+      font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem; font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--charcoal); letter-spacing: -1px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em { font-style: italic; color: var(--accent); }
+
+    .hero-desc {
+      font-size: 0.9rem; color: var(--text-muted);
+      line-height: 1.85; max-width: 380px;
+      margin-bottom: 2.5rem; font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: 13px 30px;
+      text-decoration: none; font-size: 0.7rem;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      border-radius: 1px; transition: all 0.25s; font-weight: 600;
+    }
+
+    .btn-dark { background: var(--charcoal); color: var(--ivory); }
+    .btn-dark:hover { background: var(--warm-black); }
+    .btn-border { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-border:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+    .hero-right { position: relative; overflow: hidden; }
+
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(245,240,232,0.15), transparent);
+    }
+
+    .hero-tag-floating {
+      position: absolute; top: 15%; right: 10%; z-index: 2;
+      background: rgba(245,240,232,0.92); padding: 12px 16px;
+      border: 1px solid var(--border);
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-muted); backdrop-filter: blur(4px);
+    }
+
+    .hero-tag-floating strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--charcoal); letter-spacing: 0; margin-bottom: 2px; }
+
+    .hero-new-badge {
+      position: absolute; bottom: 15%; left: 8%; z-index: 2;
+      background: var(--charcoal); color: var(--ivory);
+      padding: 6px 14px; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    .marquee-wrap {
+      overflow: hidden; background: var(--charcoal);
+      padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(245,240,232,0.4); font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .marquee-sep { color: var(--accent); margin: 0 1rem; }
+
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    #collections { padding: 100px 6%; max-width: 1300px; margin: 0 auto; }
+
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; font-weight: 600; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--charcoal); line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    h2 em { font-style: italic; color: var(--accent); }
+
+    .view-all {
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.2s; font-weight: 500; white-space: nowrap;
+    }
+    .view-all:hover { color: var(--charcoal); }
+    .view-all::after { content: '→'; }
+
+    .lookbook {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .look-card {
+      background: var(--ivory-dark);
+      border: 1px solid var(--border);
+      overflow: hidden; cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .look-card:hover { transform: translateY(-6px); }
+
+    .look-card:first-child {
+      grid-row: span 2;
+      grid-column: span 2;
+    }
+
+    .look-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      position: relative; overflow: hidden;
+    }
+
+    .look-card:first-child .look-img {
+      aspect-ratio: unset;
+      height: 100%; min-height: 500px;
+    }
+
+    .look-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .look-card:hover .look-img img { transform: scale(1.05); }
+
+    .look-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(15,15,14,0.75), transparent);
+      transform: translateY(8px);
+      transition: transform 0.3s;
+    }
+
+    .look-card:hover .look-overlay { transform: translateY(0); }
+
+    .look-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--ivory);
+      margin-bottom: 4px;
+    }
+
+    .look-price { font-size: 0.8rem; color: rgba(245,240,232,0.6); }
+
+    #philosophy {
+      padding: 120px 6%;
+      background: var(--charcoal);
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .philosophy-inner { max-width: 800px; margin: 0 auto; }
+
+    .philosophy-tag { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; display: block; }
+
+    .philosophy-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 3rem);
+      font-style: italic; line-height: 1.4;
+      color: var(--ivory); margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .philosophy-quote em { color: var(--accent); font-style: normal; }
+
+    .philosophy-body { font-size: 0.9rem; color: rgba(245,240,232,0.5); line-height: 1.9; font-weight: 300; }
+
+    .philosophy-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 4rem;
+      padding-top: 4rem; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .pillar { text-align: center; }
+
+    .pillar-icon { font-size: 1.8rem; margin-bottom: 1rem; opacity: 0.6; }
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--ivory);
+      margin-bottom: 0.5rem; letter-spacing: 0.5px;
+    }
+    .pillar-desc { font-size: 0.78rem; color: rgba(245,240,232,0.35); line-height: 1.7; font-weight: 300; }
+
+    #featured { padding: 100px 6%; max-width: 1300px; margin: 0 auto; }
+
+    .featured-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .featured-item {
+      background: var(--ivory-dark);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+
+    .featured-item:hover { transform: translateY(-4px); }
+
+    .featured-img {
+      width: 100%; aspect-ratio: 3/4;
+      overflow: hidden; position: relative;
+    }
+
+    .featured-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .featured-item:hover .featured-img img { transform: scale(1.05); }
+
+    .featured-info {
+      padding: 1.25rem 1.5rem;
+      background: var(--ivory);
+    }
+
+    .featured-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+    .featured-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem; font-weight: 300; }
+    .featured-price { font-size: 0.9rem; color: var(--accent); font-weight: 600; }
+
+    #contact {
+      padding: 100px 6%; max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .contact-left h2 { margin-bottom: 1.5rem; }
+    .contact-left p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.85; font-weight: 300; margin-bottom: 2rem; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-line { display: flex; align-items: center; gap: 1rem; }
+    .contact-line-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); width: 70px; flex-shrink: 0; }
+    .contact-line-val { font-size: 0.85rem; color: var(--text); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: transparent; border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text); padding: 10px 0; font-size: 0.88rem;
+      font-family: 'Raleway', sans-serif; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--charcoal); }
+    .form-group textarea { resize: none; min-height: 80px; }
+    .form-group select option { background: var(--ivory); }
+
+    .btn-submit {
+      background: var(--charcoal); color: var(--ivory);
+      border: none; padding: 13px; font-size: 0.7rem;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      font-family: 'Raleway', sans-serif; font-weight: 600;
+      cursor: pointer; border-radius: 1px; transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--warm-black); }
+
+    footer {
+      background: var(--warm-black); color: var(--ivory);
+      padding: 3rem 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; letter-spacing: 6px; color: var(--ivory);
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,240,232,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ivory); }
+
+    .footer-copy { width: 100%; text-align: center; font-size: 0.7rem; color: rgba(245,240,232,0.2); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .lookbook { grid-template-columns: 1fr 1fr; }
+      .look-card:first-child { grid-row: span 1; grid-column: span 2; }
+      .philosophy-pillars { grid-template-columns: 1fr; gap: 1.5rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">RASA</div>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#featured">Shop</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contact" class="nav-contact">Get in Touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-season">New Collection — Spring 2024</p>
+      <h1 class="hero-title">Wear Your<br><em>Story</em></h1>
+      <p class="hero-desc">Contemporary silhouettes rooted in Indian craft. RASA is where modern women meet heritage textile — khadi, handloom, and natural dyes.</p>
+      <div class="hero-btns">
+        <a href="#collections" class="btn btn-dark">Explore Lookbook</a>
+        <a href="#featured" class="btn btn-border">Shop Now</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Elegant woman in red sari under bougainvillea -->
+      <img
+        src="https://images.pexels.com/photos/7442282/pexels-photo-7442282.jpeg?auto=compress&cs=tinysrgb&w=900"
+        alt="Indian fashion model in saree"
+      />
+      <div class="hero-tag-floating">
+        <strong>New In</strong>
+        Spring '24
+      </div>
+      <div class="hero-new-badge">Just Arrived</div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Handloom Sarees <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Sustainable Fashion <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Natural Dyes <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Khadi Collection <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Artisan Crafted <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Contemporary Indian <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Handloom Sarees <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Sustainable Fashion <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Natural Dyes <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Khadi Collection <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Artisan Crafted <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Contemporary Indian <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS / LOOKBOOK -->
+  <section id="collections">
+    <div class="section-header">
+      <div>
+        <p class="section-tag">Lookbook</p>
+        <h2>Spring <em>Collections</em></h2>
+      </div>
+      <a href="#featured" class="view-all">View All</a>
+    </div>
+    <div class="lookbook">
+
+      <!-- Card 1 — large hero card -->
+      <!-- Woman in traditional Indian dress, lehenga, colorful outdoor -->
+      <div class="look-card">
+        <div class="look-img">
+          <img
+            src="https://images.pexels.com/photos/5595710/pexels-photo-5595710.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Heritage Drape"
+          />
+        </div>
+        <div class="look-overlay">
+          <div class="look-name">The Heritage Drape</div>
+          <div class="look-price">From ₹3,200</div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Woman in shimmering lehenga against blue sky -->
+      <div class="look-card">
+        <div class="look-img">
+          <img
+            src="https://images.pexels.com/photos/17185630/pexels-photo-17185630.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Indigo Edit"
+          />
+        </div>
+        <div class="look-overlay">
+          <div class="look-name">Indigo Edit</div>
+          <div class="look-price">From ₹2,800</div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Woman in saree in forest -->
+      <div class="look-card">
+        <div class="look-img">
+          <img
+            src="https://images.pexels.com/photos/7516956/pexels-photo-7516956.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Blossom Co-ord"
+          />
+        </div>
+        <div class="look-overlay">
+          <div class="look-name">Blossom Co-ord</div>
+          <div class="look-price">From ₹4,100</div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Woman in white dress with architecture -->
+      <div class="look-card">
+        <div class="look-img">
+          <img
+            src="https://images.pexels.com/photos/1162983/pexels-photo-1162983.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Artisan Kurta"
+          />
+        </div>
+        <div class="look-overlay">
+          <div class="look-name">Artisan Kurta</div>
+          <div class="look-price">From ₹1,800</div>
+        </div>
+      </div>
+
+      <!-- Card 5 — Woman in red bridal saree -->
+      <div class="look-card">
+        <div class="look-img">
+          <img
+            src="https://images.pexels.com/photos/19764064/pexels-photo-19764064.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Festive Series"
+          />
+        </div>
+        <div class="look-overlay">
+          <div class="look-name">Festive Series</div>
+          <div class="look-price">From ₹5,500</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy">
+    <div class="philosophy-inner">
+      <span class="philosophy-tag">Our Philosophy</span>
+      <p class="philosophy-quote">"Fashion that honours the <em>hands</em> that made it."</p>
+      <p class="philosophy-body">Every piece at RASA is designed in collaboration with artisans from West Bengal, Rajasthan, and Kutch. We believe in slow fashion — collections that are small, intentional, and built to last.</p>
+      <div class="philosophy-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-title">Sustainable</div>
+          <div class="pillar-desc">Natural dyes, organic fabrics, zero synthetic finishing</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-title">Artisan-First</div>
+          <div class="pillar-desc">Fair wages, direct partnerships with over 40 weavers</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">♾️</div>
+          <div class="pillar-title">Timeless</div>
+          <div class="pillar-desc">Designed to be worn for years, not seasons</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED / SHOP -->
+  <section id="featured">
+    <div class="section-header">
+      <div>
+        <p class="section-tag">Shop</p>
+        <h2><em>Bestsellers</em></h2>
+      </div>
+    </div>
+    <div class="featured-grid">
+
+      <!-- Kantha Saree — yellow saree West Bengal -->
+      <div class="featured-item">
+        <div class="featured-img">
+          <img
+            src="https://images.pexels.com/photos/15384798/pexels-photo-15384798.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Kantha Saree"
+          />
+        </div>
+        <div class="featured-info">
+          <div class="featured-name">Kantha Saree</div>
+          <div class="featured-desc">Hand-embroidered kantha stitch, pure cotton, natural indigo dye</div>
+          <div class="featured-price">₹4,200</div>
+        </div>
+      </div>
+
+      <!-- Chanderi Kurta Set — Indian woman in white dress -->
+      <div class="featured-item">
+        <div class="featured-img">
+          <img
+            src="https://images.pexels.com/photos/17611651/pexels-photo-17611651.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Chanderi Kurta Set"
+          />
+        </div>
+        <div class="featured-info">
+          <div class="featured-name">Chanderi Kurta Set</div>
+          <div class="featured-desc">Lightweight chanderi silk, block print border, palazzo pants</div>
+          <div class="featured-price">₹3,600</div>
+        </div>
+      </div>
+
+      <!-- Ajrakh Co-ord Set — portrait Indian bride with jewelry -->
+      <div class="featured-item">
+        <div class="featured-img">
+          <img
+            src="https://images.pexels.com/photos/12995512/pexels-photo-12995512.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Ajrakh Co-ord Set"
+          />
+        </div>
+        <div class="featured-info">
+          <div class="featured-name">Ajrakh Co-ord Set</div>
+          <div class="featured-desc">Kutchi ajrakh hand-block print, mud-resist natural dye</div>
+          <div class="featured-price">₹5,100</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <p class="section-tag">Visit Us</p>
+      <h2>Come <em>Experience</em><br>RASA</h2>
+      <p>Our studio is open for visits, personal styling sessions, and custom orders. We'd love to find the perfect piece for you.</p>
+      <div class="contact-info">
+        <div class="contact-line">
+          <span class="contact-line-label">Studio</span>
+          <span class="contact-line-val">8/2 Camac Street, Kolkata — 700 017</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-line-label">Hours</span>
+          <span class="contact-line-val">Tue – Sun, 11 AM – 8 PM</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-line-label">Phone</span>
+          <span class="contact-line-val">+91 98300 00000</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-line-label">Email</span>
+          <span class="contact-line-val">hello@rasafashion.in</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Priya Singh" required />
+        </div>
+        <div class="form-group">
+          <label>Phone / Email</label>
+          <input type="text" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="form-group">
+          <label>I'm interested in</label>
+          <select required>
+            <option value="">Select...</option>
+            <option>Browsing collections</option>
+            <option>Personal styling session</option>
+            <option>Custom / bridal order</option>
+            <option>Corporate gifting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">RASA</div>
+    <div class="footer-links">
+      <a href="#collections">Collections</a>
+      <a href="#featured">Shop</a>
+      <a href="#philosophy">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2024 RASA. All rights reserved. · Website by Himanshu Tiwari</div>
+  </footer>
+
+  <script>
+    function handleContact(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#3a6b4a';
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    const reveals = document.querySelectorAll('#collections .section-header, .look-card, .philosophy-inner, .featured-item, #contact > *');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+          }, i * 60);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      obs.observe(el);
+    });
+  </script>
+</body>
+</html>
